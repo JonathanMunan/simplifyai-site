@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simplify AI</title>
-<meta name="description" content="Simplify AI helps small and mid-sized businesses put AI to work: strategy, hands-on adoption, and team training. AI, simplified.">
+<meta name="description" content="Simplify AI helps small and mid-sized businesses use AI: finding where it saves time, building the tools, and training the team. Run by Jonathan Munan in Calgary.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
 <style>
@@ -66,9 +66,9 @@
     text-decoration: none;
     padding: 0.8rem 1.5rem;
     border-radius: 999px;
-    transition: transform 0.25s ease, background 0.25s ease;
+    transition: background 0.2s ease;
   }
-  .btn:hover { background: #FF4D26; transform: translateY(-2px); }
+  .btn:hover { background: #FF4D26; }
   .btn.quiet {
     background: var(--card);
     color: var(--ink);
@@ -102,13 +102,13 @@
   @media (max-width: 52rem) { .nav-links { display: none; } .nav .btn { margin-left: auto; } }
 
   /* ---------- hero ---------- */
-  .hero { padding: clamp(5rem, 12vh, 9rem) 0 4.5rem; }
+  .hero { padding-top: clamp(5rem, 12vh, 9rem); padding-bottom: 4.5rem; }
   .hero h1 {
-    font-size: clamp(3rem, 9vw, 7rem);
+    font-size: clamp(2.4rem, 6vw, 4.5rem);
     font-weight: 600;
-    letter-spacing: -0.035em;
-    line-height: 1.0;
-    max-width: 14ch;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    max-width: 20ch;
   }
   .hero .sub {
     margin-top: 2rem;
@@ -118,9 +118,8 @@
     letter-spacing: -0.01em;
     line-height: 1.45;
     color: var(--muted);
-    max-width: 34ch;
+    max-width: 44ch;
   }
-  .hero .sub em { font-style: normal; color: var(--ink); }
   .hero-cta { margin-top: 2.6rem; display: flex; gap: 0.8rem; flex-wrap: wrap; }
 
   /* meta grid: label/value pairs */
@@ -214,7 +213,7 @@
   /* contact */
   .contact { border-top: 1px solid var(--line); }
   .contact h2 {
-    font-size: clamp(2.4rem, 6.5vw, 5rem);
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
     font-weight: 600;
     letter-spacing: -0.035em;
     line-height: 1.02;
@@ -235,16 +234,17 @@
   footer { border-top: 1px solid var(--line); padding: 1.8rem 0 2.5rem; }
   .foot { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; color: var(--faint); font-size: 0.85rem; }
 
-  @media (prefers-reduced-motion: no-preference) {
-    .hero h1, .hero .sub, .hero-cta, .meta { animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
-    .hero .sub { animation-delay: 0.1s; }
-    .hero-cta { animation-delay: 0.18s; }
-    .meta { animation-delay: 0.28s; }
-    @keyframes rise {
-      from { opacity: 0; transform: translateY(22px); }
-      to { opacity: 1; transform: none; }
-    }
-  }
+
+  /* plain section headings, no labels above them */
+  h2.sh { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 600; letter-spacing: -0.02em; margin-bottom: 2rem; }
+  .list { border-top: 1px solid var(--line); }
+  .item { padding: 2rem 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 18rem 1fr; gap: 2rem; }
+  @media (max-width: 52rem) { .item { grid-template-columns: 1fr; gap: 0.6rem; } }
+  .item h3 { font-size: 1.35rem; font-weight: 600; letter-spacing: -0.015em; }
+  .item .cat { margin-top: 0.3rem; font-size: 0.85rem; color: var(--muted); }
+  .item p.body { color: var(--muted); max-width: 58ch; }
+  .about p { max-width: 62ch; color: var(--ink-soft, #33333A); font-size: 1.05rem; }
+  .about p + p { margin-top: 1rem; }
 </style>
 </head>
 <body>
@@ -260,7 +260,7 @@
     </a>
     <nav class="nav-links" aria-label="Main">
       <a href="#services">Services</a>
-      <a href="#method">Method</a>
+      <a href="#how">How it works</a>
       <a href="#about">About</a>
     </nav>
     <a class="btn" href="#contact">Book a free consult</a>
@@ -269,114 +269,73 @@
 
 <main id="top">
   <div class="hero wrap">
-    <p class="tag"><span class="dot"></span>AI consulting for small &amp; mid-sized businesses</p>
-    <h1 style="margin-top:1.8rem">AI, simplified.</h1>
-    <p class="sub">We cut through the AI noise. We find where it <em>genuinely pays off</em> in your business, put it to work, and train your team to run it without us.</p>
+    <h1>AI consulting for small and mid-sized businesses</h1>
+    <p class="sub">I'm Jonathan Munan. I help businesses in Calgary figure out where AI saves time, set it up, and train their team to use it.</p>
     <div class="hero-cta">
       <a class="btn" href="#contact">Book a free consult</a>
-      <a class="btn quiet" href="#method">How we work</a>
-    </div>
-    <div class="meta">
-      <div><p class="label">Services</p><p class="value">Strategy · Adoption · Training</p></div>
-      <div><p class="label">Founder</p><p class="value">Jonathan Munan</p></div>
-      <div><p class="label">Model</p><p class="value">Fixed fees, vendor-neutral</p></div>
-      <div><p class="label">Goal</p><p class="value">You, not needing us</p></div>
+      <a class="btn quiet" href="#services">Services</a>
     </div>
   </div>
 
-  <section id="about">
-    <div class="wrap split">
-      <p class="tag"><span class="dot"></span>About the practice</p>
-      <p class="statement">Every week brings a new AI tool you're "supposed" to be using. <span class="dim">We're the honest guides who tell you what's worth it, build it with you, and leave you self-sufficient.</span></p>
-    </div>
-  </section>
-
-  <section id="services" style="padding-top:0">
+  <section id="services" style="padding-top:2rem">
     <div class="wrap">
-      <p class="tag" style="margin-bottom:2rem"><span class="dot"></span>What we do</p>
-      <div class="index">
-        <a class="row" href="#contact">
-          <div>
-            <h3>Strategy &amp; Roadmap</h3>
-            <p class="cat">2–3 weeks · You get: a prioritized, costed roadmap</p>
-            <p class="row-body">We audit how your business actually runs and find the few places where AI will save real hours or real money. You get numbers, not buzzwords.</p>
-          </div>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </a>
-        <a class="row" href="#contact">
-          <div>
-            <h3>Hands-on Adoption</h3>
-            <p class="cat">4–10 weeks · You get: working tools, measured payoff</p>
-            <p class="row-body">We build the pilots: automations, assistants, document and email workflows. Every pilot gets a success metric agreed up front and measured honestly.</p>
-          </div>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </a>
-        <a class="row" href="#contact">
-          <div>
-            <h3>Team Training</h3>
-            <p class="cat">Workshops &amp; programs · You get: a self-sufficient team</p>
-            <p class="row-body">Practical sessions built around your team's real tasks, plus plain-language guardrails so everyone uses AI safely and well.</p>
-          </div>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <section id="method" style="padding-top:0">
-    <div class="wrap">
-      <p class="tag" style="margin-bottom:2rem"><span class="dot"></span>The Simplify Method</p>
-      <div class="steps">
-        <div class="step">
-          <span class="n">01</span>
-          <h3>Assess</h3>
-          <p>We spend time inside your business: how work flows, where hours leak, what your team dreads doing.</p>
-          <span class="get">You get: an honest AI-opportunity map</span>
+      <h2 class="sh">Services</h2>
+      <div class="list">
+        <div class="item">
+          <div><h3>Strategy and roadmap</h3><p class="cat">2 to 3 weeks</p></div>
+          <p class="body">I look at how your business runs day to day and find the few places where AI would save the most time or money. You get a short list of what's worth doing first, with rough costs.</p>
         </div>
-        <div class="step">
-          <span class="n">02</span>
-          <h3>Map</h3>
-          <p>We rank every opportunity by payoff and effort, and put numbers on the two or three worth doing first.</p>
-          <span class="get">You get: a prioritized, costed roadmap</span>
+        <div class="item">
+          <div><h3>Setup and automation</h3><p class="cat">4 to 10 weeks</p></div>
+          <p class="body">I build the tools: automations, assistants, and workflows for documents, data entry and email. We agree up front on what each one needs to save, and check it after.</p>
         </div>
-        <div class="step">
-          <span class="n">03</span>
-          <h3>Pilot</h3>
-          <p>We build the first wins: small, fast, and measured. If a pilot doesn't earn its keep, we say so.</p>
-          <span class="get">You get: working tools, measured payoff</span>
-        </div>
-        <div class="step">
-          <span class="n">04</span>
-          <h3>Embed</h3>
-          <p>We train your people, write the playbooks, and set the guardrails so the wins stick after we leave.</p>
-          <span class="get">You get: a team that runs it without us</span>
+        <div class="item">
+          <div><h3>Team training</h3><p class="cat">Workshops for staff and executives</p></div>
+          <p class="body">Hands-on sessions built around your team's own tasks, plus simple rules for using AI safely with client and company data.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="founders" style="padding-top:0">
+  <section id="how" style="padding-top:0">
     <div class="wrap">
-      <p class="tag" style="margin-bottom:2rem"><span class="dot"></span>Founder</p>
-      <div class="people">
-        <div class="person">
-          <h3>Jonathan Munan</h3>
-          <p class="role">Founder · Strategy, implementation &amp; training</p>
-          <p>Finds where AI pays off in your business, builds the pilots that prove it, and trains your team to keep them running.</p>
+      <h2 class="sh">How it works</h2>
+      <div class="list">
+        <div class="item">
+          <h3>Look at how you work</h3>
+          <p class="body">I spend time with you and your team to see where the hours go and which tasks people dread.</p>
+        </div>
+        <div class="item">
+          <h3>Pick what's worth doing</h3>
+          <p class="body">I rank the options by what they'd save and what they'd take to set up, and we start with two or three.</p>
+        </div>
+        <div class="item">
+          <h3>Build and test</h3>
+          <p class="body">Small, quick builds you can try right away. If one doesn't save what we expected, I'll tell you.</p>
+        </div>
+        <div class="item">
+          <h3>Train your team</h3>
+          <p class="body">I train your people and write up how everything works, so you're not relying on me to keep it running.</p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section id="about" class="about" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="sh">About me</h2>
+      <p>I set up and led the Data Automation Team at Olympia Financial Group, where we automated data entry and retrieval from hundreds of PDFs a day and large Excel datasets. Since then I've built AI automations for real estate agents at CIR Realty, mostly for admin work, client communication and CRM organization.</p>
+      <p>I have a certificate in Data Analytics from Masterschool and studied pure math and computer science at Athabasca University.</p>
     </div>
   </section>
 
   <section id="contact" class="contact">
     <div class="wrap">
-      <p class="tag"><span class="dot"></span>Get started</p>
-      <h2 style="margin-top:1.6rem">Let's find where AI pays off in your business.</h2>
-      <p class="lede">Thirty minutes, no pitch. Tell us how your business runs and we'll give you a straight answer: whether AI can help, where, and roughly what it would take. If the answer is "not yet," we'll say that too.</p>
+      <h2>Book a free consult</h2>
+      <p class="lede">It's a 30 minute call. Tell me how your business runs and I'll tell you whether AI can help, where, and roughly what it would cost. Sometimes the answer is not yet, and I'll say so.</p>
       <div class="hero-cta">
         <a class="btn" href="mailto:hello@jonathanmunan.com">hello@jonathanmunan.com</a>
       </div>
-      <a class="backtop" href="#top">Back to top ↑</a>
     </div>
   </section>
 </main>
@@ -384,7 +343,7 @@
 <footer>
   <div class="wrap foot">
     <span>© 2026 Simplify AI</span>
-    <span>AI, simplified.</span>
+    <span>Calgary, Alberta</span>
   </div>
 </footer>
 
