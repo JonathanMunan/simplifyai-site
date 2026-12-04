@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simplify AI</title>
+<meta name="description" content="Simplify AI helps small and mid-sized businesses put AI to work: strategy, hands-on adoption, and team training. AI, simplified.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+  /* Committed light design: single theme, every color explicit. */
+  :root {
+    --bg: #FFFFFF;
+    --bg-raise: #F7F7F9;
+    --card: #F4F4F6;
+    --ink: #0A0910;
+    --muted: #6B6B72;
+    --faint: #9A9AA2;
+    --line: rgba(10, 9, 16, 0.12);
+    --accent: #FF2B00;
+    --display: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+    --body: "Inter", "Helvetica Neue", Arial, sans-serif;
+    color-scheme: light;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+  h1, h2, h3 { margin: 0; font-family: var(--display); text-wrap: balance; }
+  p { margin: 0; }
+  a { color: var(--ink); }
+  a:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  .wrap { max-width: 78rem; margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 3rem); }
+
+  .tag {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: 0.02em;
+  }
+  .tag .dot {
+    display: inline-block;
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    margin-right: 0.55rem;
+    vertical-align: 2px;
+  }
+
+  .btn {
+    display: inline-block;
+    background: var(--accent);
+    color: #FFFFFF;
+    font-family: var(--body);
+    font-weight: 600;
+    font-size: 0.92rem;
+    text-decoration: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 999px;
+    transition: transform 0.25s ease, background 0.25s ease;
+  }
+  .btn:hover { background: #FF4D26; transform: translateY(-2px); }
+  .btn.quiet {
+    background: var(--card);
+    color: var(--ink);
+    border: 1px solid var(--line);
+  }
+  .btn.quiet:hover { background: #EBEBEF; }
+
+  /* ---------- nav ---------- */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav { display: flex; align-items: center; gap: 2rem; padding: 1rem 0; }
+  .brand {
+    display: flex; align-items: center; gap: 0.6rem;
+    font-family: var(--display); font-weight: 600; font-size: 1.05rem;
+    color: var(--ink); text-decoration: none; letter-spacing: -0.01em;
+  }
+  .brand svg { display: block; }
+  .nav-links { display: flex; gap: 1.7rem; margin-left: auto; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none;
+    font-size: 0.92rem; font-weight: 500;
+    transition: color 0.2s ease;
+  }
+  .nav-links a:hover { color: var(--ink); }
+  @media (max-width: 52rem) { .nav-links { display: none; } .nav .btn { margin-left: auto; } }
+
+  /* ---------- hero ---------- */
+  .hero { padding: clamp(5rem, 12vh, 9rem) 0 4.5rem; }
+  .hero h1 {
+    font-size: clamp(3rem, 9vw, 7rem);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.0;
+    max-width: 14ch;
+  }
+  .hero .sub {
+    margin-top: 2rem;
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+    letter-spacing: -0.01em;
+    line-height: 1.45;
+    color: var(--muted);
+    max-width: 34ch;
+  }
+  .hero .sub em { font-style: normal; color: var(--ink); }
+  .hero-cta { margin-top: 2.6rem; display: flex; gap: 0.8rem; flex-wrap: wrap; }
+
+  /* meta grid: label/value pairs */
+  .meta {
+    margin-top: 5rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: 2rem;
+  }
+  .meta .label { font-size: 0.8rem; color: var(--faint); margin-bottom: 0.45rem; }
+  .meta .value { font-family: var(--display); font-weight: 500; font-size: 1.05rem; letter-spacing: -0.01em; }
+
+  /* ---------- sections ---------- */
+  section { padding: clamp(4.5rem, 10vh, 7.5rem) 0; }
+
+  /* about: label left, statement right */
+  .split {
+    display: grid;
+    grid-template-columns: 14rem 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+  @media (max-width: 52rem) { .split { grid-template-columns: 1fr; gap: 1.5rem; } }
+  .statement {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: clamp(1.4rem, 3vw, 2.1rem);
+    letter-spacing: -0.02em;
+    line-height: 1.4;
+    max-width: 30ch;
+  }
+  .statement .dim { color: var(--faint); }
+
+  /* services: index list rows */
+  .index { border-top: 1px solid var(--line); }
+  .row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 2.4rem 0.5rem;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+    transition: background 0.25s ease, padding-left 0.25s ease;
+  }
+  .row:hover { background: var(--bg-raise); padding-left: 1.2rem; }
+  .row h3 {
+    font-size: clamp(1.9rem, 4.5vw, 3.4rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+  .row .cat { margin-top: 0.7rem; font-size: 0.85rem; color: var(--muted); }
+  .row .arrow {
+    font-family: var(--display);
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    color: var(--faint);
+    transition: color 0.25s ease, transform 0.25s ease;
+  }
+  .row:hover .arrow { color: var(--accent); transform: translate(4px, -4px); }
+  .row-body { max-width: 56ch; color: var(--muted); font-size: 0.98rem; margin-top: 1rem; }
+
+  /* method: numbered grid */
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .step {
+    background: var(--card);
+    padding: 1.9rem 1.6rem 2.2rem;
+  }
+  .step .n { font-size: 0.8rem; font-weight: 600; color: var(--accent); }
+  .step h3 { font-size: 1.35rem; font-weight: 600; letter-spacing: -0.015em; margin-top: 0.9rem; }
+  .step p { color: var(--muted); font-size: 0.94rem; margin-top: 0.7rem; }
+  .step .get { display: block; margin-top: 1.1rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: 0.8rem; color: var(--faint); }
+
+  /* founders */
+  .people { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  .person { background: var(--card); padding: 2rem 1.7rem 2.3rem; }
+  .person h3 { font-size: 1.6rem; font-weight: 600; letter-spacing: -0.02em; }
+  .person .role { font-size: 0.82rem; color: var(--accent); margin-top: 0.35rem; }
+  .person p { color: var(--muted); font-size: 0.95rem; margin-top: 1rem; max-width: 40ch; }
+
+  /* contact */
+  .contact { border-top: 1px solid var(--line); }
+  .contact h2 {
+    font-size: clamp(2.4rem, 6.5vw, 5rem);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+    max-width: 15ch;
+  }
+  .contact .lede { margin-top: 1.8rem; color: var(--muted); max-width: 52ch; font-size: 1.05rem; }
+  .contact .fine { margin-top: 1.2rem; font-size: 0.85rem; color: var(--faint); }
+  .backtop {
+    display: inline-block;
+    margin-top: 3.5rem;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.2s ease;
+  }
+  .backtop:hover { color: var(--ink); }
+
+  footer { border-top: 1px solid var(--line); padding: 1.8rem 0 2.5rem; }
+  .foot { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; color: var(--faint); font-size: 0.85rem; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero h1, .hero .sub, .hero-cta, .meta { animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .hero .sub { animation-delay: 0.1s; }
+    .hero-cta { animation-delay: 0.18s; }
+    .meta { animation-delay: 0.28s; }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: none; }
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Simplify AI home">
+      <svg width="24" height="24" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+        <rect x="1" y="1" width="24" height="24" rx="6" stroke="currentColor" stroke-width="2"/>
+        <rect x="7" y="11.5" width="12" height="3" rx="1.5" fill="#FF2B00"/>
+      </svg>
+      Simplify AI
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#method">Method</a>
+      <a href="#about">About</a>
+    </nav>
+    <a class="btn" href="#contact">Book a free consult</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero wrap">
+    <p class="tag"><span class="dot"></span>AI consulting for small &amp; mid-sized businesses</p>
+    <h1 style="margin-top:1.8rem">AI, simplified.</h1>
+    <p class="sub">We cut through the AI noise. We find where it <em>genuinely pays off</em> in your business, put it to work, and train your team to run it without us.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#contact">Book a free consult</a>
+      <a class="btn quiet" href="#method">How we work</a>
+    </div>
+    <div class="meta">
+      <div><p class="label">Services</p><p class="value">Strategy · Adoption · Training</p></div>
+      <div><p class="label">Founder</p><p class="value">Jonathan Munan</p></div>
+      <div><p class="label">Model</p><p class="value">Fixed fees, vendor-neutral</p></div>
+      <div><p class="label">Goal</p><p class="value">You, not needing us</p></div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap split">
+      <p class="tag"><span class="dot"></span>About the practice</p>
+      <p class="statement">Every week brings a new AI tool you're "supposed" to be using. <span class="dim">We're the honest guides who tell you what's worth it, build it with you, and leave you self-sufficient.</span></p>
+    </div>
+  </section>
+
+  <section id="services" style="padding-top:0">
+    <div class="wrap">
+      <p class="tag" style="margin-bottom:2rem"><span class="dot"></span>What we do</p>
+      <div class="index">
+        <a class="row" href="#contact">
+          <div>
+            <h3>Strategy &amp; Roadmap</h3>
+            <p class="cat">2–3 weeks · You get: a prioritized, costed roadmap</p>
+            <p class="row-body">We audit how your business actually runs and find the few places where AI will save real hours or real money. You get numbers, not buzzwords.</p>
+          </div>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="row" href="#contact">
+          <div>
+            <h3>Hands-on Adoption</h3>
+            <p class="cat">4–10 weeks · You get: working tools, measured payoff</p>
+            <p class="row-body">We build the pilots: automations, assistants, document and email workflows. Every pilot gets a success metric agreed up front and measured honestly.</p>
+          </div>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="row" href="#contact">
+          <div>
+            <h3>Team Training</h3>
+            <p class="cat">Workshops &amp; programs · You get: a self-sufficient team</p>
+            <p class="row-body">Practical sessions built around your team's real tasks, plus plain-language guardrails so everyone uses AI safely and well.</p>
+          </div>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="method" style="padding-top:0">
+    <div class="wrap">
+      <p class="tag" style="margin-bottom:2rem"><span class="dot"></span>The Simplify Method</p>
+      <div class="steps">
+        <div class="step">
+          <span class="n">01</span>
+          <h3>Assess</h3>
+          <p>We spend time inside your business: how work flows, where hours leak, what your team dreads doing.</p>
+          <span class="get">You get: an honest AI-opportunity map</span>
+        </div>
+        <div class="step">
+          <span class="n">02</span>
+          <h3>Map</h3>
+          <p>We rank every opportunity by payoff and effort, and put numbers on the two or three worth doing first.</p>
+          <span class="get">You get: a prioritized, costed roadmap</span>
+        </div>
+        <div class="step">
+          <span class="n">03</span>
+          <h3>Pilot</h3>
+          <p>We build the first wins: small, fast, and measured. If a pilot doesn't earn its keep, we say so.</p>
+          <span class="get">You get: working tools, measured payoff</span>
+        </div>
+        <div class="step">
+          <span class="n">04</span>
+          <h3>Embed</h3>
+          <p>We train your people, write the playbooks, and set the guardrails so the wins stick after we leave.</p>
+          <span class="get">You get: a team that runs it without us</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="founders" style="padding-top:0">
+    <div class="wrap">
+      <p class="tag" style="margin-bottom:2rem"><span class="dot"></span>Founder</p>
+      <div class="people">
+        <div class="person">
+          <h3>Jonathan Munan</h3>
+          <p class="role">Founder · Strategy, implementation &amp; training</p>
+          <p>Finds where AI pays off in your business, builds the pilots that prove it, and trains your team to keep them running.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <p class="tag"><span class="dot"></span>Get started</p>
+      <h2 style="margin-top:1.6rem">Let's find where AI pays off in your business.</h2>
+      <p class="lede">Thirty minutes, no pitch. Tell us how your business runs and we'll give you a straight answer: whether AI can help, where, and roughly what it would take. If the answer is "not yet," we'll say that too.</p>
+      <div class="hero-cta">
+        <a class="btn" href="mailto:hello@simplifyai.example">hello@simplifyai.example</a>
+      </div>
+      <p class="fine">Replace with your real address before launch. See the README.</p>
+      <a class="backtop" href="#top">Back to top ↑</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Simplify AI</span>
+    <span>AI, simplified.</span>
+  </div>
+</footer>
+
+</body>
+</html>
