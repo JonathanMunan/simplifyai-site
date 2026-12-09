@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Simplify AI | AI consulting in Calgary</title>
+<title>Simplify AI | Smart Salon: AI for salon owners in Calgary</title>
 <link rel="canonical" href="https://simplifyai.consulting/">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -12,14 +12,14 @@
 <meta name="theme-color" content="#FFFFFF">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Simplify AI">
-<meta property="og:title" content="Simplify AI | AI consulting in Calgary">
-<meta property="og:description" content="We help businesses in Calgary figure out where AI saves time, set it up, and train their team to use it.">
+<meta property="og:title" content="Smart Salon by Simplify AI | AI for salon owners">
+<meta property="og:description" content="Make more money and save more time. A one-day class where salon owners set up an AI assistant for their own salon.">
 <meta property="og:url" content="https://simplifyai.consulting/">
 <meta property="og:image" content="https://simplifyai.consulting/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Simplify AI helps small and mid-sized businesses use AI: finding where it saves time, building the tools, and training the team. Run by Jonathan Munan in Calgary.">
+<meta name="description" content="Smart Salon is a one-day class for salon owners in Calgary: set up an AI assistant for your own salon that handles inventory, marketing, reminders, hiring and your numbers. By Simplify AI.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
 <style>
@@ -260,6 +260,15 @@
   .item p.body { color: var(--muted); max-width: 58ch; }
   .about p { max-width: 62ch; color: var(--ink-soft, #33333A); font-size: 1.05rem; }
   .about p + p { margin-top: 1rem; }
+
+  /* Smart Salon additions */
+  .offer { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  .offer .step .price { font-family: var(--display); font-size: 1.6rem; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); margin-top: 0.4rem; }
+  .offer .step .price small { font-size: 0.85rem; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+  .note { margin-top: 1.4rem; font-size: 0.88rem; color: var(--faint); max-width: 70ch; }
+  .people .person .role { color: var(--muted); }
+  @media (max-width: 70rem) { .offer { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 40rem) { .offer { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -274,82 +283,137 @@
       Simplify AI
     </a>
     <nav class="nav-links" aria-label="Main">
-      <a href="#services">Services</a>
-      <a href="#how">How it works</a>
-      <a href="#about">About</a>
+      <a href="#class">The class</a>
+      <a href="#day">The day</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#who">Who teaches it</a>
     </nav>
-    <a class="btn" href="#contact">Book a free consult</a>
+    <a class="btn" href="#contact">Join the pilot</a>
   </div>
 </header>
 
 <main id="top">
   <div class="hero wrap">
-    <h1>AI consulting for small and mid-sized businesses</h1>
-    <p class="sub">We help businesses in Calgary figure out where AI saves time, set it up, and train their team to use it.</p>
+    <h1>Make more money. Save more time. Run a smarter salon.</h1>
+    <p class="sub">Smart Salon is a one-day class for salon owners. You bring your laptop and leave with an AI assistant set up for your own salon, doing the admin you usually do after close.</p>
     <div class="hero-cta">
-      <a class="btn" href="#contact">Book a free consult</a>
-      <a class="btn quiet" href="#services">Services</a>
+      <a class="btn" href="#contact">Join the pilot</a>
+      <a class="btn quiet" href="#class">See the class</a>
+    </div>
+    <div class="meta">
+      <div><p class="label">Who it's for</p><p class="value">Salon owners, 1 to 15 chairs</p></div>
+      <div><p class="label">Format</p><p class="value">One day, in person, 25 seats</p></div>
+      <div><p class="label">Where</p><p class="value">Calgary first, then the prairies</p></div>
+      <div><p class="label">Taught by</p><p class="value">Jonathan Munan and Michele Smit</p></div>
     </div>
   </div>
 
-  <section id="services" style="padding-top:2rem">
+  <section id="class" style="padding-top:2rem">
     <div class="wrap">
-      <h2 class="sh">Services</h2>
+      <h2 class="sh">What your salon's AI takes off your plate</h2>
       <div class="list">
         <div class="item">
-          <div><h3>Strategy and roadmap</h3><p class="cat">2 to 3 weeks</p></div>
-          <p class="body">We look at how your business runs day to day and find the few places where AI would save the most time or money. You get a short list of what's worth doing first, with rough costs.</p>
+          <div><h3>Front desk</h3></div>
+          <p class="body">Confirmations and reminders, phone and voicemail scripts, and answers to the questions clients ask every day.</p>
         </div>
         <div class="item">
-          <div><h3>Setup and automation</h3><p class="cat">4 to 10 weeks</p></div>
-          <p class="body">We build the tools: automations, assistants, and workflows for documents, data entry and email. Together we agree up front on what each one needs to save, and check it after.</p>
+          <div><h3>Stock and retail</h3></div>
+          <p class="body">Count a shelf from a photo, get a reorder list, write the supplier order, and see which products just sit there.</p>
         </div>
         <div class="item">
-          <div><h3>Team training</h3><p class="cat">Workshops for staff and executives</p></div>
-          <p class="body">Hands-on sessions built around your team's own tasks, plus simple rules for using AI safely with client and company data.</p>
+          <div><h3>Clients and marketing</h3></div>
+          <p class="body">A month of social posts in an hour, replies to your Google reviews, win-back messages for clients you haven't seen in 90 days, and a clear niche and brand.</p>
+        </div>
+        <div class="item">
+          <div><h3>Your team</h3></div>
+          <p class="body">Recruiting posts and outreach to stylists, a new-hire checklist, a staff handbook, and schedules.</p>
+        </div>
+        <div class="item">
+          <div><h3>Your numbers</h3></div>
+          <p class="body">A plain-language read of your sales: which services make money, which lose it, whether your prices are right, and commission math.</p>
+        </div>
+      </div>
+      <p class="note">It works alongside the booking and payment system you already use. AI prepares payroll and checks it, but your payroll software or accountant still files it.</p>
+    </div>
+  </section>
+
+  <section id="day" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="sh">How the day works</h2>
+      <div class="list">
+        <div class="item"><div><h3>Where your week goes</h3><p class="cat">9:30</p></div><p class="body">Find the admin hours you lose each week and pick the first three jobs to hand off.</p></div>
+        <div class="item"><div><h3>Meet your salon's assistant</h3><p class="cat">10:00</p></div><p class="body">Set it up with your menu, prices, policies and voice. Write your confirmation and phone scripts.</p></div>
+        <div class="item"><div><h3>Inventory in seconds</h3><p class="cat">11:00</p></div><p class="body">Shelf photo to stock count, reorder list and supplier email.</p></div>
+        <div class="item"><div><h3>Getting and keeping clients</h3><p class="cat">12:45, after lunch</p></div><p class="body">Your niche, a month of posts, review replies, win-back and rebooking messages.</p></div>
+        <div class="item"><div><h3>Team and training</h3><p class="cat">2:00</p></div><p class="body">A stylist recruiting post, an onboarding checklist and the first chapter of your staff handbook.</p></div>
+        <div class="item"><div><h3>Money and admin</h3><p class="cat">3:00</p></div><p class="body">What makes money and what doesn't, a pricing check, and commissions.</p></div>
+        <div class="item"><div><h3>Your 30-day plan</h3><p class="cat">3:45</p></div><p class="body">Three things to switch on this month, and the rules for keeping client information private.</p></div>
+      </div>
+      <p class="note">Bring your laptop, yourself and your thinking cap. Also bring your product list, a month of sales from your booking system, and your price menu. The class is taught using Claude, so you'll set up a Claude Pro subscription (about US$20 a month) before the day.</p>
+    </div>
+  </section>
+
+  <section id="pricing" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="sh">Pricing</h2>
+      <div class="offer">
+        <div class="step">
+          <h3>The class</h3>
+          <p class="price">$500 <small>a seat</small></p>
+          <p>One day with lunch and a printed workbook. You leave with your assistant, a library of ready-to-use prompts and a 30-day plan. A second seat from the same salon is $200.</p>
+        </div>
+        <div class="step">
+          <h3>Setup</h3>
+          <p class="price">$1,500 <small>one time</small></p>
+          <p>We set it up with you over 30 days, using your real data: assistant, inventory, marketing calendar and staff handbook, with two check-in calls.</p>
+        </div>
+        <div class="step">
+          <h3>The Club</h3>
+          <p class="price">$99 <small>a month</small></p>
+          <p>A monthly live call, new workflows as the tools change, and a place to ask questions.</p>
+        </div>
+        <div class="step">
+          <h3>Team day</h3>
+          <p class="price">$1,800</p>
+          <p>A half day in your salon training your whole team on the workflows.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="how" style="padding-top:0">
+  <section id="who" style="padding-top:0">
     <div class="wrap">
-      <h2 class="sh">How it works</h2>
-      <div class="list">
-        <div class="item">
-          <h3>Look at how you work</h3>
-          <p class="body">We spend time with you and your team to see where the hours go and which tasks people dread.</p>
+      <h2 class="sh">Who teaches it</h2>
+      <div class="people">
+        <div class="person">
+          <h3>Michele Smit</h3>
+          <p class="role">The salon side</p>
+          <p>A working stylist and educator who teaches stylist classes for PONY. She uses these tools in her own business every day and knows what a salon week really looks like.</p>
         </div>
-        <div class="item">
-          <h3>Pick what's worth doing</h3>
-          <p class="body">We rank the options by what they'd save and what they'd take to set up, and start with two or three.</p>
-        </div>
-        <div class="item">
-          <h3>Build and test</h3>
-          <p class="body">Small, quick builds you can try right away. If one doesn't save what we expected, we'll tell you.</p>
-        </div>
-        <div class="item">
-          <h3>Train your team</h3>
-          <p class="body">We train your people and write up how everything works, so you're not relying on us to keep it running.</p>
+        <div class="person">
+          <h3>Jonathan Munan</h3>
+          <p class="role">The AI side</p>
+          <p>Jonathan builds AI tools that take admin work off people's plates. He set up and led the data automation team at Olympia Financial Group and has built AI automations for real estate agents at CIR Realty.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="about" class="about" style="padding-top:0">
+  <section id="other" style="padding-top:0">
     <div class="wrap">
-      <h2 class="sh">About us</h2>
-      <p>We've spent the last few years automating data and admin work in financial services and real estate, from pulling information out of hundreds of PDFs a day to building AI tools that handle client communication and keep CRMs organized.</p>
-      <p>Our background is in data analytics, math and computer science.</p>
+      <h2 class="sh">Not a salon?</h2>
+      <div class="about">
+        <p>Simplify AI also works one on one with small businesses in Calgary: finding where AI saves time, building the tools, and training your team to use them. Email to set up a free 30 minute call.</p>
+      </div>
     </div>
   </section>
 
   <section id="contact" class="contact">
     <div class="wrap">
-      <h2>Book a free consult</h2>
-      <p class="lede">It's a 30 minute call. Tell us how your business runs and we'll tell you whether AI can help, where, and roughly what it would cost. Sometimes the answer is not yet, and we'll say so.</p>
+      <h2>Join the Calgary pilot</h2>
+      <p class="lede">We're starting with three Calgary salons in January and February 2027, free, in exchange for honest feedback and measuring the hours you get back. The first paid class follows in Calgary. Email us to take a pilot spot or get on the list for the first class.</p>
       <div class="hero-cta">
-        <a class="btn" href="mailto:hello@jonathanmunan.com">hello@jonathanmunan.com</a>
+        <a class="btn" href="mailto:hello@jonathanmunan.com?subject=Smart%20Salon">hello@jonathanmunan.com</a>
       </div>
     </div>
   </section>
@@ -357,7 +421,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>© 2026 Simplify AI</span>
+    <span>© 2026 Simplify AI · Smart Salon</span>
     <span>Calgary, Alberta</span>
   </div>
 </footer>
