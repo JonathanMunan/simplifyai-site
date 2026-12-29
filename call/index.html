@@ -46,7 +46,6 @@ h1{font-size:clamp(1.35rem,3.2vw,1.9rem);font-weight:600;letter-spacing:-.02em;l
 .btn{display:inline-block;background:var(--ink);color:#fff;font:600 1.1rem/1.2 var(--display);letter-spacing:-.01em;text-decoration:none;padding:1.1rem 1.8rem;border-radius:99px;transition:background .2s}
 .btn:hover{background:#33333A}
 .alt{color:var(--muted);font-size:.97rem}
-.copy{appearance:none;border:0;background:none;padding:.4rem 0;font:500 .97rem var(--body);color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 section{border-top:1px solid var(--line);padding:clamp(3rem,8vh,5rem) 0}
 h2{font-size:clamp(1.7rem,4vw,2.5rem);font-weight:600;letter-spacing:-.03em;line-height:1.12}
 .rows{margin-top:1.8rem;list-style:none}
@@ -89,8 +88,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem
     <li><button type="button" id="supper"><span>Supper</span></button></li>
   </ul>
   <p class="reply" id="reply" aria-live="polite">Something else? Bring it to the call.</p>
-  <div class="cta"><a class="btn" href="#book">Book a free 30 minute call</a>
-  <span class="alt">or email hello@jonathanmunan.com <button class="copy" type="button">Copy</button></span></div>
+  <div class="cta"><a class="btn" href="#book">Book a free 30 minute call</a></div>
 </div>
 
 <section><div class="wrap">
@@ -123,8 +121,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem
     <label class="full">What would you like help with? <span class="opt">optional</span><textarea id="j"></textarea></label>
     <div hidden><label>Leave this empty<input id="hp" tabindex="-1" autocomplete="off"></label></div>
     <div class="full"><button class="btn" id="go">Ask for a free call</button>
-    <p class="done" id="done" role="status"></p>
-    <span class="alt">or email hello@jonathanmunan.com <button class="copy" type="button">Copy</button></span></div>
+    <p class="done" id="done" role="status"></p></div>
   </form>
 </div></section>
 </main>
@@ -145,17 +142,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem
   }
   jobs.forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');update()})});
   document.getElementById('supper').addEventListener('click',function(){reply.textContent='Sorry, you still have to eat that yourself.'});
-  document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
-    function done(t){b.textContent=t;setTimeout(function(){b.textContent='Copy'},2000)}
-    if(navigator.clipboard){navigator.clipboard.writeText(EMAIL).then(function(){done('Copied')},function(){done('Press and hold to copy')})}else{done('Press and hold to copy')}
-  })});
   $('form').addEventListener('submit',function(e){
     e.preventDefault();if($('hp').value)return;
     var d={Name:$('n').value.trim(),Business:$('b').value.trim(),Email:$('e').value.trim(),Phone:$('t').value.trim(),'Times that suit':$('w').value.trim(),'Help with':job.value.trim()};
     Object.keys(d).forEach(function(k){if(!d[k])delete d[k]});
     var subject='Free call request: '+(d.Business||d.Name),a=document.createElement('a'),out=$('done'),go=$('go');
     a.href='mailto:'+EMAIL+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(Object.keys(d).map(function(k){return k+': '+d[k]}).join('\n').replace(/\n/g,'\r\n'));
-    if(!KEY){a.textContent=EMAIL;out.replaceChildren('Your email should open with this filled in. Press send and we\'ll reply to set a time. If nothing opened, write to ',a,'.');location.href=a.href;return}
+    if(!KEY){a.textContent='try again';out.replaceChildren('Your email should open with this filled in. Press send and we\'ll reply to set a time. If nothing opened, ',a,'.');location.href=a.href;return}
     go.disabled=true;out.textContent='Sending…';
     fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},signal:AbortSignal.timeout(25000),body:JSON.stringify(Object.assign({access_key:KEY,subject:subject,from_name:'Simplify AI call request',replyto:d.Email},d))})
       .then(function(r){return r.json().then(function(x){if(!r.ok||x.success!==true)throw 0})})
