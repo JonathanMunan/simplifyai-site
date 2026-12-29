@@ -128,9 +128,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem
 <footer><div class="wrap"><span>© 2026 Simplify AI, Calgary, Alberta</span></div></footer>
 <script>
 (function(){
-  var EMAIL='hello@jonathanmunan.com';
-  // Web3Forms access key. It is public by design. While it is empty, the form opens an email instead.
-  var KEY='';
+  // Web3Forms access key. It is public by design.
+  var KEY='6f8e6e9d-c022-403e-982d-0fa729e5e5f6';
   var $=function(i){return document.getElementById(i)},job=$('j'),typed=false;
   job.addEventListener('input',function(){typed=job.value.trim()!==''});
   var jobs=[].slice.call(document.querySelectorAll('[data-job]')),reply=document.getElementById('reply');
@@ -146,14 +145,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem
     e.preventDefault();if($('hp').value)return;
     var d={Name:$('n').value.trim(),Business:$('b').value.trim(),Email:$('e').value.trim(),Phone:$('t').value.trim(),'Times that suit':$('w').value.trim(),'Help with':job.value.trim()};
     Object.keys(d).forEach(function(k){if(!d[k])delete d[k]});
-    var subject='Free call request: '+(d.Business||d.Name),a=document.createElement('a'),out=$('done'),go=$('go');
-    a.href='mailto:'+EMAIL+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(Object.keys(d).map(function(k){return k+': '+d[k]}).join('\n').replace(/\n/g,'\r\n'));
-    if(!KEY){a.textContent='try again';out.replaceChildren('Your email should open with this filled in. Press send and we\'ll reply to set a time. If nothing opened, ',a,'.');location.href=a.href;return}
+    var subject='Free call request: '+(d.Business||d.Name),out=$('done'),go=$('go');
     go.disabled=true;out.textContent='Sending…';
     fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},signal:AbortSignal.timeout(25000),body:JSON.stringify(Object.assign({access_key:KEY,subject:subject,from_name:'Simplify AI call request',replyto:d.Email},d))})
       .then(function(r){return r.json().then(function(x){if(!r.ok||x.success!==true)throw 0})})
       .then(function(){$('form').reset();typed=false;out.textContent='Thanks. We\'ll email you to set a time.'})
-      .catch(function(){a.textContent='Email it to us instead';out.replaceChildren('That didn\'t go through. ',a,'.')})
+      .catch(function(){out.textContent='That didn\'t go through. Please try again in a few minutes.'})
       .then(function(){go.disabled=false});
   });
   update();
