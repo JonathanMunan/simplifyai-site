@@ -54,11 +54,22 @@ h2{font-size:clamp(1.7rem,4vw,2.5rem);font-weight:600;letter-spacing:-.03em;line
 .rows li:first-child{border-top:0}
 .rows h3{font-size:1.25rem;font-weight:600;letter-spacing:-.015em;line-height:1.35}
 .rows p{color:var(--muted);max-width:56ch}
-.last .cta{margin-top:1.6rem}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem 1.2rem;margin-top:1.8rem;max-width:46rem}
+.form label{display:block;font-weight:500}
+.form .full{grid-column:1/-1}
+.form .opt{color:var(--muted);font-weight:400}
+.form input,.form textarea{display:block;width:100%;margin-top:.4rem;padding:.85rem 1rem;border:1px solid #8A8A92;border-radius:12px;background:#fff;color:var(--ink);font:400 1.0625rem/1.4 var(--body)}
+.form textarea{min-height:6.5rem;resize:vertical}
+.form input:focus-visible,.form textarea:focus-visible{outline-offset:1px}
+.form .btn{border:0;cursor:pointer}
+.form .btn:disabled{background:#6B6B72;cursor:default}
+.done{margin-top:1rem;font-weight:500;min-height:1.6em}
+html{scroll-behavior:smooth}
+#book{scroll-margin-top:1rem}
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;padding:1.6rem 0 2.4rem}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem 2rem}
-@media (max-width:44rem){.rows li{grid-template-columns:1fr}.btn{width:100%;text-align:center}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-width:44rem){.rows li{grid-template-columns:1fr}.btn{width:100%;text-align:center}.form{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -78,7 +89,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem
     <li><button type="button" id="supper"><span>Supper</span></button></li>
   </ul>
   <p class="reply" id="reply" aria-live="polite">Something else? Bring it to the call.</p>
-  <div class="cta"><a class="btn" data-book href="mailto:hello@jonathanmunan.com">Book a free 30 minute call</a>
+  <div class="cta"><a class="btn" href="#book">Book a free 30 minute call</a>
   <span class="alt">or email hello@jonathanmunan.com <button class="copy" type="button">Copy</button></span></div>
 </div>
 
@@ -100,23 +111,36 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem
   </ul>
 </div></section>
 
-<section class="last"><div class="wrap">
+<section class="last" id="book"><div class="wrap">
   <h2>Bring the job you hate most</h2>
-  <p style="margin-top:.9rem;color:var(--muted)">You don't need to know anything about AI.</p>
-  <div class="cta"><a class="btn" data-book href="mailto:hello@jonathanmunan.com">Book a free 30 minute call</a>
-  <span class="alt">or email hello@jonathanmunan.com <button class="copy" type="button">Copy</button></span></div>
+  <p style="margin-top:.9rem;color:var(--muted)">Tell us when you're free and we'll reply to set a time. You don't need to know anything about AI.</p>
+  <form class="form" id="form">
+    <label>Your name<input id="n" autocomplete="name" required></label>
+    <label>Business <span class="opt">optional</span><input id="b" autocomplete="organization"></label>
+    <label>Email<input id="e" type="email" autocomplete="email" required></label>
+    <label>Phone <span class="opt">optional</span><input id="t" type="tel" autocomplete="tel"></label>
+    <label class="full">Days and times that suit you<input id="w" required></label>
+    <label class="full">What would you like help with? <span class="opt">optional</span><textarea id="j"></textarea></label>
+    <div hidden><label>Leave this empty<input id="hp" tabindex="-1" autocomplete="off"></label></div>
+    <div class="full"><button class="btn" id="go">Ask for a free call</button>
+    <p class="done" id="done" role="status"></p>
+    <span class="alt">or email hello@jonathanmunan.com <button class="copy" type="button">Copy</button></span></div>
+  </form>
 </div></section>
 </main>
 <footer><div class="wrap"><span>© 2026 Simplify AI, Calgary, Alberta</span></div></footer>
 <script>
 (function(){
   var EMAIL='hello@jonathanmunan.com';
+  // Web3Forms access key. It is public by design. While it is empty, the form opens an email instead.
+  var KEY='';
+  var $=function(i){return document.getElementById(i)},job=$('j'),typed=false;
+  job.addEventListener('input',function(){typed=job.value.trim()!==''});
   var jobs=[].slice.call(document.querySelectorAll('[data-job]')),reply=document.getElementById('reply');
   var words=['','one','two','three','four'];
   function update(){
     var on=jobs.filter(function(b){return b.getAttribute('aria-pressed')==='true'});
-    var body='Hi,\n\nI\'d like to book the free 30 minute call.\n\n'+(on.length?'Jobs I\'d like help with:\n'+on.map(function(b){return '- '+b.dataset.job}).join('\n')+'\n\n':'The job I\'d like help with:\n\n')+'My business:\nTimes that work for me:\nBest phone number:\n';
-    document.querySelectorAll('[data-book]').forEach(function(a){a.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('Free 30 minute call')+'&body='+encodeURIComponent(body.replace(/\n/g,'\r\n'))});
+    if(!typed)job.value=on.map(function(b){return b.dataset.job}).join('\n');
     reply.textContent=on.length===0?'Something else? Bring it to the call.':on.length===jobs.length?'That leaves supper. Let\'s talk.':'Good. Let\'s talk about '+(on.length===1?'that one.':'those '+words[on.length]+'.');
   }
   jobs.forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');update()})});
@@ -125,6 +149,20 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem
     function done(t){b.textContent=t;setTimeout(function(){b.textContent='Copy'},2000)}
     if(navigator.clipboard){navigator.clipboard.writeText(EMAIL).then(function(){done('Copied')},function(){done('Press and hold to copy')})}else{done('Press and hold to copy')}
   })});
+  $('form').addEventListener('submit',function(e){
+    e.preventDefault();if($('hp').value)return;
+    var d={Name:$('n').value.trim(),Business:$('b').value.trim(),Email:$('e').value.trim(),Phone:$('t').value.trim(),'Times that suit':$('w').value.trim(),'Help with':job.value.trim()};
+    Object.keys(d).forEach(function(k){if(!d[k])delete d[k]});
+    var subject='Free call request: '+(d.Business||d.Name),a=document.createElement('a'),out=$('done'),go=$('go');
+    a.href='mailto:'+EMAIL+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(Object.keys(d).map(function(k){return k+': '+d[k]}).join('\n').replace(/\n/g,'\r\n'));
+    if(!KEY){a.textContent=EMAIL;out.replaceChildren('Your email should open with this filled in. Press send and we\'ll reply to set a time. If nothing opened, write to ',a,'.');location.href=a.href;return}
+    go.disabled=true;out.textContent='Sending…';
+    fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},signal:AbortSignal.timeout(25000),body:JSON.stringify(Object.assign({access_key:KEY,subject:subject,from_name:'Simplify AI call request',replyto:d.Email},d))})
+      .then(function(r){return r.json().then(function(x){if(!r.ok||x.success!==true)throw 0})})
+      .then(function(){$('form').reset();typed=false;out.textContent='Thanks. We\'ll email you to set a time.'})
+      .catch(function(){a.textContent='Email it to us instead';out.replaceChildren('That didn\'t go through. ',a,'.')})
+      .then(function(){go.disabled=false});
+  });
   update();
 })();
 </script>
